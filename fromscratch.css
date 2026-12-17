@@ -1,0 +1,233 @@
+:root {
+    --forest-green: #234f3d;
+    --sage-green: #5c7650;
+    --cream: #f6f1e7;
+    --gold: #6f9278;
+    --ink: #24332b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.travel-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(1.5rem, 5vw, 4rem) 1rem;
+    color: var(--ink);
+    background:
+        linear-gradient(135deg, rgba(35, 79, 61, 0.88), rgba(92, 118, 80, 0.72)),
+        var(--sage-green);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+.content-card {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(24, 54, 41, 0.28);
+}
+
+.page-title {
+    margin: 0;
+    color: var(--forest-green);
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: 1.05;
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+.wishlist-link,
+.game-link {
+    display: inline-block;
+    margin: 1rem 0 1.5rem;
+    color: var(--forest-green);
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px solid var(--gold);
+    transition: color 160ms ease, border-color 160ms ease;
+}
+
+.wishlist-link {
+    display: block;
+    width: fit-content;
+    margin: 1rem auto 2rem;
+}
+
+.wishlist-link:hover,
+.game-link:hover {
+    color: var(--gold);
+    border-color: var(--forest-green);
+}
+
+.video-title {
+    margin: 2rem 0 1rem;
+    color: var(--forest-green);
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    text-align: center;
+    letter-spacing: 0.02em;
+}
+
+.travel-video {
+    display: block;
+    width: min(100%, 480px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto 2rem;
+    border: 5px solid var(--forest-green);
+    border-radius: 14px;
+    box-shadow: 0 10px 20px rgba(35, 79, 61, 0.2);
+}
+
+.resource-title {
+    display: block;
+    margin: 0.5rem 0 1rem;
+    color: var(--forest-green);
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    text-align: center;
+}
+
+.tableau-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    width: calc(100% + 4rem);
+    margin: 0 -2rem 2.5rem;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.tableau-panel h3 {
+    margin: 0 0 0.75rem;
+    color: var(--forest-green);
+    text-align: center;
+}
+
+.tableau-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.tableau-container {
+    width: 100%;
+    overflow: hidden;
+    border: 4px solid var(--forest-green);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 10px 20px rgba(35, 79, 61, 0.2);
+}
+
+.tableauPlaceholder,
+.tableauPlaceholder object {
+    width: 1400px !important;
+    height: 827px !important;
+}
+
+.tableauPlaceholder iframe {
+    width: 1400px;
+    height: 827px;
+    min-height: 0;
+}
+
+.travel-image {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    margin: 0 auto;
+    border: 4px solid #fff;
+    border-radius: 14px;
+    box-shadow: 0 8px 16px rgba(35, 79, 61, 0.16);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.travel-image:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 24px rgba(35, 79, 61, 0.22);
+}
+
+.image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 0 auto 2.5rem;
+}
+
+.image-gallery .travel-image {
+    margin: 0;
+}
+
+.wishlist-section {
+    padding: clamp(1.25rem, 4vw, 2rem);
+    background: linear-gradient(135deg, #edf3e9, #f8fbf5);
+    border: 1px solid rgba(111, 146, 120, 0.3);
+    border-left: 6px solid var(--gold);
+    border-radius: 0 16px 16px 0;
+    box-shadow: 0 8px 18px rgba(35, 79, 61, 0.08);
+}
+
+.wishlist-section h2 {
+    margin-top: 0;
+    color: var(--forest-green);
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.destination-list li {
+    margin: 0.45rem 0;
+    padding-left: 0.35rem;
+}
+
+.destination-list > li::marker {
+    font-size: 1.05em;
+}
+
+.destination-list ul {
+    margin-top: 0.35rem;
+    color: #46604e;
+}
+
+.destination-list li::marker {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.game-link {
+    display: inline-block;
+    margin-top: 2rem;
+    margin-right: 0.35rem;
+    margin-left: 0.35rem;
+    padding: 0.45rem 0.9rem;
+    border: 2px solid var(--forest-green);
+    border-radius: 999px;
+}
+
+@media (max-width: 560px) {
+    .content-card {
+        border-radius: 18px;
+    }
+
+    .travel-video {
+        border-width: 3px;
+        border-radius: 10px;
+    }
+
+    .tableau-grid {
+        width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+    }
+
+    .tableau-container {
+        border-width: 3px;
+        border-radius: 10px;
+    }
+
+    .image-gallery {
+        gap: 1rem;
+    }
+}

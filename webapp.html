@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counting Sheep</title>
+    <style>
+        :root { --ink: #24313b; --green: #4f8f62; --grass: #9ed17a; --cream: #fffaf0; }
+        * { box-sizing: border-box; }
+        body { min-height: 100vh; margin: 0; padding: 2rem 1rem; color: var(--ink); background: linear-gradient(180deg, #dff5ff, var(--cream) 48%, #f4e4c2); font-family: Georgia, "Times New Roman", serif; }
+        .game { width: min(960px, 100%); margin: 0 auto; overflow: hidden; background: rgba(255,250,240,.94); border: 2px solid rgba(36,49,59,.12); border-radius: 24px; box-shadow: 0 20px 55px rgba(36,49,59,.16); }
+        header { padding: 2rem 2rem 1.25rem; text-align: center; }
+        h1 { margin: 0 0 .5rem; color: #315c73; font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1; }
+        .tagline { margin: 0; font-size: 1.1rem; }
+        .dashboard { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem 1.5rem; padding: 1rem 1.5rem; background: #f4dfb4; border-block: 1px solid rgba(36,49,59,.12); }
+        .stat { min-width: 110px; text-align: center; }
+        .stat strong { display: block; color: var(--green); font-size: 2rem; line-height: 1; }
+        .stat span { font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+        button { padding: .8rem 1.5rem; color: white; background: var(--green); border: 0; border-radius: 999px; box-shadow: 0 4px 0 #376847; cursor: pointer; font: 700 1rem Georgia, serif; }
+        button:hover { background: #407951; }
+        button:active { transform: translateY(3px); box-shadow: 0 1px 0 #376847; }
+        .instructions { margin: 1.5rem auto 1rem; max-width: 650px; padding-inline: 1rem; text-align: center; font-size: 1.05rem; }
+        .pasture { position: relative; height: min(58vw, 450px); min-height: 300px; margin: 0 1.5rem 1.5rem; overflow: hidden; isolation: isolate; background: linear-gradient(#aee2ff 0 35%, var(--grass) 35%); border: 10px solid #a97845; border-radius: 20px; box-shadow: inset 0 -28px rgba(54,132,75,.18); cursor: crosshair; }
+        .pasture::before { content: "☁️     ☁️"; position: absolute; top: 12%; left: 12%; z-index: -1; color: white; opacity: .75; font-size: 2.4rem; letter-spacing: 5rem; white-space: nowrap; }
+        .pasture::after { content: "🌼  🌱   🌼     🌱  🌼"; position: absolute; bottom: 4%; left: 5%; z-index: -1; opacity: .7; font-size: 1.6rem; letter-spacing: .5rem; white-space: nowrap; }
+        .hills { position: absolute; z-index: 3; right: -8%; bottom: 8%; left: -8%; height: 30%; background: #78ad65; border-radius: 50% 50% 0 0 / 100% 100% 0 0; pointer-events: none; }
+        .hills::before { content: ""; position: absolute; right: 35%; bottom: -18%; left: -12%; height: 85%; background: #659957; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+        .trees { position: absolute; right: 3%; left: 3%; display: flex; justify-content: space-between; color: #285d3b; line-height: 1; pointer-events: none; text-shadow: 2px 3px 0 rgba(255,255,255,.15); }
+        .trees span { position: relative; display: block; }
+        .trees span::after { content: ""; position: absolute; z-index: -1; bottom: -.7em; left: 50%; width: .14em; height: .85em; background: #76502f; border-radius: .1em; transform: translateX(-50%); box-shadow: 0 .05em 0 #5b3d26; }
+        .sky-trees { z-index: 1; right: 8%; bottom: 47%; left: 8%; align-items: flex-end; color: #4c8f63; font-size: clamp(2rem, 6vw, 4rem); opacity: .9; }
+        .sky-trees span::after { display: none; }
+        .sky-trees span:nth-child(2), .sky-trees span:nth-child(4) { transform: translateY(-18%); }
+        .hill-trees { z-index: 4; bottom: 32%; left: 15%; right: 15%; align-items: flex-end; color: #356f48; font-size: clamp(1.8rem, 5vw, 3.5rem); }
+        .hill-trees span::after { height: 1.2em; }
+        .hill-trees span:nth-child(odd) { transform: translateY(12%); }
+        .foreground-trees { z-index: 5; bottom: 20%; font-size: clamp(2.2rem, 7vw, 4.5rem); }
+        .foreground-trees span::after { height: 1em; }
+        .sheep { position: absolute; z-index: 2; padding: .3rem; border: 0; background: transparent; box-shadow: none; font-size: 2.75rem; line-height: 1; cursor: pointer; user-select: none; transition: transform .15s; }
+        .sheep:hover { transform: scale(1.2) rotate(-8deg); }
+        .sheep.caught { animation: caught .35s ease-out forwards; pointer-events: none; }
+        @keyframes caught { to { transform: scale(1.8) translateY(-30px); opacity: 0; } }
+        .message { min-height: 1.5em; margin: 0 1rem 1.5rem; color: #315c73; text-align: center; font-weight: bold; }
+        footer { padding: 0 1rem 1.5rem; color: #66716e; text-align: center; font-size: .9rem; }
+        @media (max-width: 520px) { header { padding: 1.5rem 1rem 1rem; } .pasture { margin-inline: .75rem; } .dashboard { gap: .7rem; } }
+    </style>
+</head>
+<body>
+    <main class="game">
+        <header><h1>Counting Sheep</h1><p class="tagline">How many fluffy friends can you catch?</p><p><a href="fromscratch.html">Back to the original page</a></p></header>
+        <section class="dashboard" aria-label="Game score">
+            <div class="stat"><strong id="score">0</strong><span>Sheep caught</span></div>
+            <div class="stat"><strong id="time">30</strong><span>Seconds left</span></div>
+            <button id="startButton" type="button">Start the game</button>
+        </section>
+        <p class="instructions">Click <strong>Start the game</strong>, then click each sheep as the computer releases it into the pasture.</p>
+        <section class="pasture" id="pasture" aria-label="Sheep pasture"><div class="trees sky-trees" aria-hidden="true"><span>🌲</span><span>🌳</span><span>🌲</span><span>🌳</span><span>🌲</span></div><div class="hills" aria-hidden="true"></div><div class="trees hill-trees" aria-hidden="true"><span>🌳</span><span>🌲</span><span>🌳</span><span>🌲</span><span>🌳</span></div><div class="trees foreground-trees" aria-hidden="true"><span>🌲</span><span>🌳</span><span>🌲</span><span>🌳</span></div></section>
+        <p class="message" id="message" role="status">Ready when you are!</p>
+        <footer>Every sheep you catch is worth one point.</footer>
+    </main>
+    <script>
+        const pasture = document.querySelector('#pasture');
+        const startButton = document.querySelector('#startButton');
+        const scoreDisplay = document.querySelector('#score');
+        const timeDisplay = document.querySelector('#time');
+        const message = document.querySelector('#message');
+        let score = 0, seconds = 30, gameActive = false, releaseTimer, countdownTimer;
+
+        function releaseSheep() {
+            if (!gameActive) return;
+            const sheep = document.createElement('button');
+            sheep.className = 'sheep'; sheep.type = 'button'; sheep.textContent = '🐑';
+            sheep.setAttribute('aria-label', 'Catch this sheep');
+            sheep.style.left = `${Math.random() * 86 + 3}%`;
+            sheep.style.top = `${Math.random() * 42 + 45}%`;
+            sheep.style.transform = `scaleX(${Math.random() > .5 ? 1 : -1})`;
+            sheep.addEventListener('click', () => {
+                if (!gameActive || sheep.classList.contains('caught')) return;
+                score += 1; scoreDisplay.textContent = score; sheep.classList.add('caught');
+                setTimeout(() => sheep.remove(), 350);
+            });
+            pasture.appendChild(sheep);
+        }
+
+        function endGame() {
+            gameActive = false; clearInterval(releaseTimer); clearInterval(countdownTimer);
+            startButton.textContent = 'Play again';
+            message.textContent = `Time's up! You caught ${score} sheep. Great counting!`;
+            pasture.querySelectorAll('.sheep').forEach(sheep => sheep.disabled = true);
+        }
+
+        function startGame() {
+            clearInterval(releaseTimer); clearInterval(countdownTimer); pasture.querySelectorAll('.sheep').forEach(sheep => sheep.remove());
+            score = 0; seconds = 30; gameActive = true; scoreDisplay.textContent = score; timeDisplay.textContent = seconds;
+            startButton.textContent = 'Restart game'; message.textContent = 'The sheep are on the move — catch them!';
+            releaseSheep(); releaseTimer = setInterval(releaseSheep, 850);
+            countdownTimer = setInterval(() => { seconds -= 1; timeDisplay.textContent = seconds; if (seconds <= 0) endGame(); }, 1000);
+        }
+        startButton.addEventListener('click', startGame);
+    </script>
+</body>
+</html>
